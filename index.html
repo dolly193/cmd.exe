@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Protocolo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="terminal-container">
+        <div class="terminal-window">
+            <div class="terminal-header">
+                <div class="terminal-buttons">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+            </div>
+            <div id="terminal-body" onclick="document.getElementById('key-input').focus()">
+                <pre id="output"></pre>
+                <div id="prompt-line">
+                    <span class="prompt">></span>
+                    <input type="password" id="key-input" autocomplete="off" autofocus>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="https://www.mediafire.com/file/ufsf2mlsul5a7de/bootstrapper.bat.rar/file" target="_blank" id="install-button">Clique para baixar</a>
+
+    <script>
+        const terminalContainer = document.getElementById('terminal-container');
+        const terminalWindow = document.querySelector('.terminal-window');
+        const terminalBody = document.getElementById('terminal-body');
+        const output = document.getElementById('output');
+        const input = document.getElementById('key-input');
+        const promptLine = document.getElementById('prompt-line');
+        const installButton = document.getElementById('install-button');
+
+        output.textContent = 'qual e a key?';
+
+        function typeWriter(text, element, delay = 25) { // Aumentei a velocidade de digitação padrão
+            return new Promise(resolve => {
+                let i = 0;
+                function type() {
+                    if (i < text.length) {
+                        element.innerHTML += text.charAt(i);
+                        i++;
+                        setTimeout(type, delay);
+                    } else {
+                        resolve();
+                    }
+                }
+                type();
+            });
+        }
+
+        async function startSuccessSequence() {
+            // A animação agora acontece no terminal normal, sem mudar de cor.
+            
+            const programmingLines = [
+                'Estabelecendo conexão segura...',
+                'Analisando pacotes de dados...',
+                'Compilando kernel v4.4.4...',
+                'Injetando payload...',
+                'Bypass de firewall... OK',
+                'Acessando registros de sistema...',
+                'Descriptografando arquivos...',
+                'Verificando integridade...',
+                'Limpando rastros...',
+                'Protocolo finalizado com sucesso.'
+            ];
+
+            for (const line of programmingLines) {
+                await typeWriter(line + '\n', output); // Usa a nova velocidade padrão
+                await new Promise(resolve => setTimeout(resolve, 75)); // Pausa entre linhas reduzida
+            }
+
+            await new Promise(resolve => setTimeout(resolve, 500)); // Pausa final
+
+            const downloadSequence = [
+                'Criando site de download...',
+                'Criando botao...',
+                'Pronto.'
+            ];
+
+            for (const line of downloadSequence) {
+                await typeWriter(line + '\n', output);
+                await new Promise(resolve => setTimeout(resolve, 75));
+            }
+
+            // Adiciona o botão de download dentro do terminal
+            output.innerHTML += '\n';
+            installButton.style.display = 'inline-block';
+            output.appendChild(installButton);
+        }
+
+        input.addEventListener('keydown', async (e) => {
+            if (e.key === 'Enter') {
+                const key = input.value;
+                promptLine.style.display = 'none';
+                output.innerHTML += `\n> ${'*'.repeat(key.length)}\n\n`;
+
+                if (key === '444') {
+                    await startSuccessSequence();
+                } else {
+                    output.innerHTML += '\nChave incorreta. Reiniciando...';
+                    setTimeout(() => location.reload(), 2000);
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
